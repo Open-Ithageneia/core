@@ -3,10 +3,10 @@ name = "open_ithageneia"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
 	"django-environ~=0.12.0",
-	"django~=6.0.10",
+	"django~=6.0.11",
 	# No longer used by any model — migration 0001 imports
 	# django_jsonform.models.fields.JSONField, so removing the package
 	# breaks `migrate` on a fresh database. Drop it when 0001 is squashed.
@@ -15,7 +15,7 @@ dependencies = [
 	"inertia-django~=1.2.0",
 	"django-allauth~=65.14.0",
 	"django-import-export~=4.4.0",
-	"tablib[xlsx]~=3.8.0",
+	"tablib[xlsx]~=3.10.0",
 	"gunicorn~=23.0.0",
 	"pillow~=13.0.0",
 	"djangorestframework>=3.18.3",

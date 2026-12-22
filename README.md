@@ -6,7 +6,7 @@ Django + Inertia.js + React (Vite) + Tailwind + shadcn/ui.
 
 ### Python (UV)
 
-- Python: **3.12+** (see `.python-version`)
+- Python: **3.14+** (see `.python-version`)
 - Package manager: **uv**
 
 Install uv:

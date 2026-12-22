@@ -1,13 +1,13 @@
 # Stage 1: Build the Python application using uv
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS python-builder
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim AS python-builder
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 WORKDIR /code
 RUN --mount=type=cache,target=/root/.cache/uv \
-    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
-    uv sync --no-install-project --no-dev
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    uv sync --frozen --no-install-project --no-dev
 ADD . /code
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --no-dev
+    uv sync --locked --no-dev
 
 # Stage 2: Build the frontend files
 FROM node:24-bookworm-slim AS node-builder
@@ -15,14 +15,14 @@ RUN nodejs -v && npm -v
 WORKDIR /code
 COPY . /code
 RUN mkdir -p /code/static
-RUN npm install
+RUN npm ci --no-fund --no-audit
 RUN npm run build
 
 # Stage 3: Use the final image without uv
 # It is important to use the image that matches the python-builder, as the path to the
-# Python executable must be the same, e.g., using `python:3.11-slim-bookworm`
+# Python executable must be the same, e.g., using `python:3.11-slim-trixie`
 # will fail.
-FROM python:3.12-slim-bookworm
+FROM python:3.14-slim-trixie
 
 # Place executables in the environment at the front of the path
 ENV PATH="/code/.venv/bin:$PATH"
